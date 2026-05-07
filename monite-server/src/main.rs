@@ -66,7 +66,7 @@ impl AppState {
             metrics_tx, agents_tx, agent_cmd_tx, term_out_tx, admin_tx,
             admin_password: Arc::new(RwLock::new(pw)),
         };
-        let (token, cmd) = state.create_token("默认设备".to_string());
+        let (token, cmd) = state.create_token("默认设备".to_string(), "127.0.0.1", 8080);
         info!("Default token: {} | Deploy: {}", token, cmd);
         state
     }
@@ -124,13 +124,17 @@ impl AppState {
             Some(m)
         }).collect()
     }
-    fn create_token(&self, name: String) -> (String, String) {
+    fn create_token(&self, name: String, host: &str, port: u16) -> (String, String) {
         let token = uuid::Uuid::new_v4().to_string();
         self.tokens.insert(token.clone(), TokenEntry {
             name: name.clone(), token: token.clone(),
             created_at: SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs(),
         });
-        let deploy_cmd = format!("monite-agent --server ws://127.0.0.1:8080/ws/agent --token {}", token);
+        let script_url = "https://raw.githubusercontent.com/super-GGboy/monite/master/scripts/install-agent.sh";
+        let deploy_cmd = format!(
+            "curl -fsSL {} | bash -s -- --server ws://{}:{}/ws/agent --token {}",
+            script_url, host, port, token
+        );
         (token, deploy_cmd)
     }
     fn validate_token(&self, _token: &str) -> bool { true } // Allow empty for now
@@ -324,7 +328,9 @@ async fn handle_dashboard(socket: WebSocket, state: AppState) {
                                     "create_token" => {
                                         if !check_admin(&state, &v) { let _ = sender.send(Message::Text(r#"{"type":"AuthRequired","data":{}}"#.into())).await; continue; }
                                         if let Some(name) = v["name"].as_str() {
-                                            let (token, deploy_cmd) = state.create_token(name.to_string());
+                                            let host = v["server_host"].as_str().unwrap_or("127.0.0.1");
+                                            let port = v["server_port"].as_u64().unwrap_or(8080) as u16;
+                                            let (token, deploy_cmd) = state.create_token(name.to_string(), host, port);
                                             let _ = send_msg(&mut sender, &ServerMessage::TokenCreated { name: name.to_string(), token, deploy_cmd }).await;
                                             let tokens = state.list_tokens();
                                             let _ = send_msg(&mut sender, &ServerMessage::TokenList(tokens)).await;
