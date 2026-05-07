@@ -1,0 +1,26 @@
+[package]
+name = "monite-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Monite agent — collects system metrics and reports to monite-server"
+
+[[bin]]
+name = "monite-agent"
+path = "src/main.rs"
+
+[dependencies]
+monite-core = { path = "../monite-core" }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.34"
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-native-roots", "connect"], default-features = false }
+futures-util = "0.3"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+nvml-wrapper = "0.10"
+url = "2"
+hostname = "0.4"
+encoding_rs = "0.8"
+clap = { version = "4", features = ["derive"] }

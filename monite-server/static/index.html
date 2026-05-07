@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monite · 服务器监控</title>
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@4.19.0/css/xterm.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm@4.19.0/lib/xterm.js"></script>
+</head>
+<body>
+<header>
+  <span class="h-logo">Monite</span>
+  <span class="h-dot" id="h-dot"></span>
+  <span class="h-status" id="h-status"></span>
+  <span class="h-count" id="h-count"></span>
+  <button class="h-lang" id="lang-btn">English</button>
+  <button class="h-lang" id="pw-btn" style="display:none">修改密码</button>
+  <button class="h-lang" id="admin-btn" style="display:none">+ 添加服务器</button>
+  <button class="h-lang" id="login-btn" style="border-color:var(--accent);color:var(--accent)">管理员登录</button>
+</header>
+<main>
+  <div id="card-grid"></div>
+  <div id="detail-wrap">
+    <div id="detail-bar"><span id="detail-name"></span><button id="detail-close">&times;</button></div>
+    <div id="detail-body"></div>
+  </div>
+</main>
+<div id="term-overlay"><div id="term-box">
+  <div id="term-bar"><span id="term-title">Terminal</span><button id="term-close">&times;</button></div>
+  <div id="term-container"></div>
+</div></div>
+<div id="admin-overlay"><div id="admin-box">
+  <div id="admin-bar"><span>添加服务器</span><button id="admin-close">&times;</button></div>
+  <div id="admin-body">
+    <div class="admin-section"><h4>已连接设备</h4><div id="connected-list"></div></div>
+    <div class="admin-section"><h4>已授权 Token</h4><div id="token-list"></div></div>
+    <div class="admin-section"><h4>添加新设备</h4>
+      <input id="new-server-name" placeholder="服务器名称">
+      <button id="create-token-btn" class="btn-primary">生成部署命令</button>
+      <div id="deploy-result"></div>
+    </div>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div id="login-overlay" class="hidden"><div id="login-box">
+  <h3>管理员登录</h3>
+  <input id="login-password" type="password" placeholder="输入管理员密码" autocomplete="off">
+  <button class="btn-primary" id="login-submit">登录</button>
+  <div id="login-error" style="color:var(--red);font-size:12px;margin-top:6px;display:none">密码错误</div>
+  <button style="background:transparent;border:none;color:var(--dim);font-size:11px;margin-top:8px;cursor:pointer" id="login-cancel">取消</button>
+</div></div>
+<div id="pw-overlay" class="hidden"><div id="pw-box">
+  <h3>修改管理员密码</h3>
+  <input id="old-pw" type="password" placeholder="当前密码" autocomplete="off">
+  <input id="new-pw" type="password" placeholder="新密码" autocomplete="off" style="margin-top:6px">
+  <button class="btn-primary" id="pw-submit">确认修改</button>
+  <div id="pw-result" style="font-size:12px;margin-top:6px"></div>
+  <button style="background:transparent;border:none;color:var(--dim);font-size:11px;margin-top:8px;cursor:pointer" id="pw-cancel">取消</button>
+</div></div>
+<script src="i18n.js?v=13"></script>
+<script src="app.js?v=13"></script>
+</body>
+</html>

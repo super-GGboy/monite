@@ -1,0 +1,23 @@
+[package]
+name = "monite-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Monite server — central dashboard and WebSocket hub for agent monitoring"
+
+[[bin]]
+name = "monite-server"
+path = "src/main.rs"
+
+[dependencies]
+monite-core = { path = "../monite-core" }
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures-util = "0.3"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+dashmap = "6"
+uuid = { version = "1", features = ["v4"] }

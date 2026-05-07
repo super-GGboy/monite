@@ -1,0 +1,23 @@
+# Rust
+target/
+.cargo/config.toml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts for cross-compile
+*.d
+
+# Server runtime
+config.json
+
+# Temp
+*.tmp
+*.log
